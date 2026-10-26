@@ -95,6 +95,11 @@ export default function InterviewPage() {
             <p className="mt-2 text-xs text-emerald-700">
               Received {new Date(answered.submitted_at).toLocaleString()}. You can send a new answer below; it replaces this one.
             </p>
+            {interview.next_question_id ? (
+              <button className="btn-primary mt-3" onClick={() => setCurrentId(interview.next_question_id)}>
+                Continue to question {questions.findIndex((q) => q.id === interview.next_question_id) + 1} →
+              </button>
+            ) : null}
           </div>
         ) : null}
 
@@ -102,10 +107,7 @@ export default function InterviewPage() {
           key={current.id}
           token={token}
           questionId={current.id}
-          onSubmitted={(r) => {
-            load();
-            if (!answered && r.next_question_id) setCurrentId(r.next_question_id);
-          }}
+          onSubmitted={() => load()}
         />
 
         <div className="mt-4 flex justify-between text-sm">
