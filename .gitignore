@@ -1,0 +1,15 @@
+# dependencies / build output
+node_modules/
+frontend/.next/
+frontend/out/
+backend/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# local state
+backend/data/
+backend/.env
+frontend/.env.local
+*.log
+.DS_Store
